@@ -2,7 +2,9 @@
 
 # AsepriteAnim
 
-![Aseprite sprite ready for export](https://cloud.githubusercontent.com/assets/4733521/19812808/f1be1c72-9ceb-11e6-99f0-312be4116dbe.png)
+[![Aseprite sprite ready for export](https://cloud.githubusercontent.com/assets/4733521/19812808/f1be1c72-9ceb-11e6-99f0-312be4116dbe.png)](https://gfycat.com/TornDapperAmethystgemclam)
+
+*^ Click for quick example video*
 
 The AsepriteAnim component is a sprite animation component, functionally similar to BDX's vanilla [SpriteAnim](https://github.com/GoranM/bdx/wiki/API-SpriteAnim) component. There are a couple of fundamental differences for internal structure, but the main difference is that the AsepriteAnim component provides loading functions to load timing, tags, and animations from [Aseprite](https://www.aseprite.org/)-exported JSON files.
 
@@ -14,20 +16,22 @@ The workflow is fairly simple.
 
 When exporting a sprite sheet in Aseprite, set it to either horizontal or vertical strip. Check the "JSON Data" checkbox, and set the JSON mode to "Hash". Make sure "Frame Tags" are checked. For simplicity, it's easiest to output the JSON data for the sprite sheet to the same location and with the same name as the sprite sheet (so if you have the Player sheet named `Player.png`, then the JSON data should be `Player.json`).
 
+Unwrap the sprite over your mesh, ensuring that it covers one entire cell and is at the beginning (upper-most and left-most corner of the sheet).
+
 After that, you can load the data into your AsepriteAnim component:
 
 ```java
 AsepriteAnim ase;
 
     public void init(){
-        ase = new AsepriteAnim(children.get("GuySpr"), 24, 24, true, true);  // Creates the AsepriteAnim component
+        ase = new AsepriteAnim(children.get("GuySpr"), 24, 24, true, true);  // Creates the AsepriteAnim component, just as you would a SpriteAnim component
         ase.load("Chara/Chara.json");  // Loads the JSON file - note the path starts from the "android/assets/bdx/textures" folder
         ase.play("Blink");
         components.add(ase);  // Adds the component
     }
 ```
 
-See the SpriteAnim component for non-AsepriteAnim-specific functions and fields.
+See the [SpriteAnim](https://github.com/GoranM/bdx/wiki/API-SpriteAnim) component for non-AsepriteAnim-specific functions and fields.
 
 ____
 
@@ -41,9 +45,9 @@ ____
 
 <a name="load" href="#load">#</a> **load**()
 
-Loads the data (animations and tags) using the JSON file name provided. When called, the `load()` function will create an Animation named `All` that equates to the entire animation as displayed in Aseprite. It will also create Animations for each tag in the sprite, named after those tags. Tags will also be read in and added to the `tags` list in the AsepriteAnim component itself.
+Loads the data (animations and tags) using the JSON file name provided. When called, the `load()` function will create an Animation named `All` that equates to the entire animation as displayed in Aseprite. It will also create Animations for each tag in the sprite, named after those tags. Tags will also be read in and added to the `tags` list in the AsepriteAnim component itself. While there can only be one Animation of any given name, there can be multiple Tags with the same name.
 
-This internally uses [Gdx.files.internal](https://libgdx.badlogicgames.com/nightlies/docs/api/com/badlogic/gdx/Files.html#internal-java.lang.String-) internally (haha). The path needs to be relative to the `assets/bdx/textures` directory, and must include folders past the textures directory. See the example above.
+This internally uses [Gdx.files.internal](https://libgdx.badlogicgames.com/nightlies/docs/api/com/badlogic/gdx/Files.html#internal-java.lang.String-) (haha). The path needs to be relative to the `assets/bdx/textures` directory, and must include folders past the textures directory. See the example above.
 
 If you don't provide the JSON filename, the function will assume the JSON file sits next to the texture for the GameObject with the same name, but with ".json" at the end. So, for example, you would have something like `android/assets/bdx/textures/Chara/Chara.png` for the spritesheet, and `android/assets/bdx/textures/Chara/Chara.json` for the JSON data file. 
 
