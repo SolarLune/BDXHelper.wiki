@@ -51,7 +51,7 @@ This internally uses [Gdx.files.internal](https://libgdx.badlogicgames.com/night
 
 If you don't provide the JSON filename, the function will assume the JSON file sits next to the texture for the GameObject with the same name, but with ".json" at the end. So, for example, you would have something like `android/assets/bdx/textures/Chara/Chara.png` for the spritesheet, and `android/assets/bdx/textures/Chara/Chara.json` for the JSON data file. 
 
-*Note that due to a bug, the argument-less version of the function only works if you're using a version of BDX 0.2.6 or greater (which isn't released yet), or are building BDX yourself and have pulled in the bug-fix on 10/26/16.*
+*Note that due to a bug, the argument-less version of the function only works if you're building BDX yourself and have pulled in the bug-fix on 10/26/16.*
 
 <a name="touchingTags" href="#touchingTags">#</a> **touchingTags**() - [HashSet](http://docs.oracle.com/javase/7/docs/api/java/util/HashSet.html) \<[Tag](#asepriteanimtag)\>
 
