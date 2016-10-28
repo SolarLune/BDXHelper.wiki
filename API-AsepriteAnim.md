@@ -1,4 +1,4 @@
-**com.solarlune.bdxhelper.mesh.AsepriteAnim**
+#### [[com.solarlune.bdxhelper.components.mesh.AsepriteAnim|API#comsolarlunebdxhelpercomponentmesh]]
 
 # AsepriteAnim
 
