@@ -45,7 +45,7 @@ ____
 
 <a name="load" href="#load">#</a> **load**()
 
-Loads the data (animations and tags) using the JSON file name provided. When called, the `load()` function will create an Animation named `All` that equates to the entire animation as displayed in Aseprite. It will also create Animations for each tag in the sprite, named after those tags. Tags will also be read in and added to the `tags` list in the AsepriteAnim component itself. While there can only be one Animation of any given name, there can be multiple Tags with the same name.
+Loads the data (animations and tags) using the JSON file name provided. When called, the `load()` function will create an Animation named `All` that equates to the entire animation as displayed in Aseprite. It will also create Animations for each tag in the sprite, named after those tags. Each Animation created will default to being a looping animation. Tags will also be read in and added to the `tags` list in the AsepriteAnim component itself. While there can only be one Animation of any given name, there can be multiple Tags with the same name.
 
 This internally uses [Gdx.files.internal](https://libgdx.badlogicgames.com/nightlies/docs/api/com/badlogic/gdx/Files.html#internal-java.lang.String-) (haha). The path needs to be relative to the `assets/bdx/textures` directory, and must include folders past the textures directory. See the example above.
 
